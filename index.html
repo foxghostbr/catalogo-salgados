@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Salgados & Lanches | Catálogo Digital</title>
+  <style>
+    :root {
+      --bg: #fffaf5;
+      --card: #ffffff;
+      --primary: #d94e1f;
+      --primary-dark: #b33b12;
+      --accent: #f59e0b;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #f3e5d8;
+      --whatsapp: #16a34a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 90px;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), #ea580c);
+      color: #fff;
+      padding: 28px 16px 24px;
+      text-align: center;
+      box-shadow: 0 4px 14px rgba(217, 78, 31, 0.2);
+    }
+
+    header h1 {
+      font-size: 1.65rem;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      font-size: 0.95rem;
+      opacity: 0.95;
+    }
+
+    .badge-info {
+      display: inline-block;
+      margin-top: 10px;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 18px 14px;
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.2s;
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    .card-top {
+      background: #fff1e6;
+      height: 110px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      position: relative;
+    }
+
+    .tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .card-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .card-desc {
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.4;
+      flex: 1;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .price {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .btn-add {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-add:hover {
+      background: var(--primary-dark);
+    }
+
+    .cart-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #1f2937;
+      color: #fff;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.18);
+      z-index: 100;
+    }
+
+    .cart-info {
+      font-size: 0.92rem;
+    }
+
+    .cart-info strong {
+      color: #fbbf24;
+      font-size: 1.05rem;
+    }
+
+    .cart-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-clear {
+      background: transparent;
+      border: 1px solid #4b5563;
+      color: #d1d5db;
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+
+    .btn-whatsapp {
+      background: var(--whatsapp);
+      color: #fff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .btn-whatsapp:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin-top: 28px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Salgados & Lanches</h1>
+    <p>Fritos na hora, assados e combos para festas ou lanche da tarde</p>
+    <span class="badge-info">Pedidos rápidos direto pelo WhatsApp</span>
+  </header>
+
+  <main class="container">
+    <div class="filters">
+      <button class="filter-btn active" onclick="filtrar('todos', this)">Todos</button>
+      <button class="filter-btn" onclick="filtrar('fritos', this)">Salgados Fritos</button>
+      <button class="filter-btn" onclick="filtrar('assados', this)">Assados</button>
+      <button class="filter-btn" onclick="filtrar('combos', this)">Cento & Combos</button>
+      <button class="filter-btn" onclick="filtrar('bebidas', this)">Bebidas</button>
+    </div>
+
+    <section class="grid" id="catalogo"></section>
+
+    <footer>
+      Modelo demonstrativo de catálogo digital • Desenvolvido por Fox Ghost
+    </footer>
+  </main>
+
+  <div class="cart-bar">
+    <div class="cart-info">
+      <span id="qtd-itens">0 itens</span> • Total: <strong id="total-valor">R$ 0,00</strong>
+    </div>
+    <div class="cart-actions">
+      <button class="btn-clear" onclick="limparCarrinho()">Limpar</button>
+      <button class="btn-whatsapp" id="btn-enviar" onclick="enviarWhatsApp()" disabled>Pedir no WhatsApp</button>
+    </div>
+  </div>
+
+  <script>
+    // Troque pelo número do cliente quando vender o site (formato: 55 + DDD + número)
+    const WHATSAPP_LOJA = "5500000000000";
+
+    const produtos = [
+      {
+        id: 1,
+        nome: "Coxinha de Frango com Catupiry",
+        categoria: "fritos",
+        tag: "Mais pedido",
+        emoji: "🍗",
+        desc: "Massa leve e crocante recheada com frango desfiado temperado e requeijão cremoso.",
+        preco: 6.50
+      },
+      {
+        id: 2,
+        nome: "Pastel de Carne Moída",
+        categoria: "fritos",
+        tag: "Frito na hora",
+        emoji: "🥟",
+        desc: "Pastel sequinho bem recheado com carne temperada, azeitona e cheiro-verde.",
+        preco: 7.00
+      },
+      {
+        id: 3,
+        nome: "Empada de Frango",
+        categoria: "assados",
+        tag: "Assado",
+        emoji: "🥧",
+        desc: "Massa podre que derrete na boca com recheio cremoso de frango.",
+        preco: 6.00
+      },
+      {
+        id: 4,
+        nome: "Esfiha Aberta de Carne",
+        categoria: "assados",
+        tag: "Forno",
+        emoji: "🫓",
+        desc: "Massa macia assada na hora com carne temperada no limão e especiarias.",
+        preco: 5.50
+      },
+      {
+        id: 5,
+        nome: "Cento de Salgados Variados",
+        categoria: "combos",
+        tag: "Festa",
+        emoji: "🎉",
+        desc: "100 mini salgados (coxinha, bolinha de queijo, kibe e risole) prontos para servir.",
+        preco: 75.00
+      },
+      {
+        id: 6,
+        nome: "Combo Lanche (2 Salgados + Refri)",
+        categoria: "combos",
+        tag: "Economia",
+        emoji: "🥤",
+        desc: "Escolha 2 salgados tradicionais + 1 refrigerante lata 350ml gelado.",
+        preco: 16.00
+      },
+      {
+        id: 7,
+        nome: "Refrigerante Lata 350ml",
+        categoria: "bebidas",
+        tag: "Gelado",
+        emoji: "🥫",
+        desc: "Coca-Cola, Guaraná Antarctica ou Fanta Laranja bem gelados.",
+        preco: 5.00
+      },
+      {
+        id: 8,
+        nome: "Suco Natural 400ml",
+        categoria: "bebidas",
+        tag: "Natural",
+        emoji: "🧃",
+        desc: "Sabores laranja, maracujá ou goiaba batidos na hora.",
+        preco: 7.00
+      }
+    ];
+
+    let carrinho = {};
+
+    function formatarMoeda(valor) {
+      return valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    }
+
+    function renderizarProdutos(lista) {
+      const container = document.getElementById("catalogo");
+      container.innerHTML = lista.map(p => `
+        <article class="card">
+          <div class="card-top">
+            <span class="tag">${p.tag}</span>
+            <span>${p.emoji}</span>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">${p.nome}</h2>
+            <p class="card-desc">${p.desc}</p>
+            <div class="card-footer">
+              <span class="price">${formatarMoeda(p.preco)}</span>
+              <button class="btn-add" onclick="adicionar(${p.id})">+ Adicionar</button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function filtrar(categoria, botao) {
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      botao.classList.add("active");
+
+      if (categoria === "todos") {
+        renderizarProdutos(produtos);
+      } else {
+        renderizarProdutos(produtos.filter(p => p.categoria === categoria));
+      }
+    }
+
+    function adicionar(id) {
+      carrinho[id] = (carrinho[id] || 0) + 1;
+      atualizarBarra();
+    }
+
+    function limparCarrinho() {
+      carrinho = {};
+      atualizarBarra();
+    }
+
+    function atualizarBarra() {
+      let totalItens = 0;
+      let totalValor = 0;
+
+      for (const id in carrinho) {
+        const item = produtos.find(p => p.id === Number(id));
+        if (item) {
+          totalItens += carrinho[id];
+          totalValor += item.preco * carrinho[id];
+        }
+      }
+
+      document.getElementById("qtd-itens").textContent = `${totalItens} ${totalItens === 1 ? "item" : "itens"}`;
+      document.getElementById("total-valor").textContent = formatarMoeda(totalValor);
+      document.getElementById("btn-enviar").disabled = totalItens === 0;
+    }
+
+    function enviarWhatsApp() {
+      let linhas = ["Olá! Gostaria de fazer o seguinte pedido:", ""];
+      let total = 0;
+
+      for (const id in carrinho) {
+        const item = produtos.find(p => p.id === Number(id));
+        const qtd = carrinho[id];
+        const subtotal = item.preco * qtd;
+        total += subtotal;
+        linhas.push(`• ${qtd}x ${item.nome} (${formatarMoeda(subtotal)})`);
+      }
+
+      linhas.push("", `*Total estimado:* ${formatarMoeda(total)}`);
+      const texto = encodeURIComponent(linhas.join("\n"));
+      window.open(`https://wa.me/${WHATSAPP_LOJA}?text=${texto}`, "_blank");
+    }
+
+    renderizarProdutos(produtos);
+  </script>
+</body>
+</html>
